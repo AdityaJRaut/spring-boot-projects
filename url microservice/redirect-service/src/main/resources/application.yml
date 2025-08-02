@@ -1,0 +1,24 @@
+
+server:
+   port: 8081
+spring:
+   application:
+      name: redirect-service
+   datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/url-service
+    username: root
+    password: root
+   jpa:
+     hibernate:
+      ddl-auto: update
+
+url:
+   analytics-service: http://ANALYTICS-SERVICE
+   admin-service: http://URL-SERVICE
+   
+eureka:
+   client:
+      register-with-eureka: true
+
+      fetch-registry: true

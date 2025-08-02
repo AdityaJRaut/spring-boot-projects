@@ -1,0 +1,31 @@
+server:
+ port: 8084
+spring:
+ application:
+  name: api-gateway
+ cloud:
+  gateway:
+   server:
+    webmvc:
+     routes:
+     - id: URL-SERVICE
+       uri: lb://URL-SERVICE
+       predicates:
+       - Path=/api/admin/**,/api/auth/**
+     
+     - id: ANALYTICS-SERVICE
+       uri: lb://ANALYTICS-SERVICE
+       predicates:
+       - Path=/api/hit/**
+     - id: DASHBOARD-SERVICE
+       uri: lb://DASHBOARD-SERVICE
+       predicates:
+       - Path=/dashboard
+     - id: REDIRECT-SERVICE
+       uri: lb://REDIRECT-SERVICE
+       predicates:
+       - Path=/**    
+eureka:
+  client:
+    fetch-registry: true
+    register-with-eureka: true 

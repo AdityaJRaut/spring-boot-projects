@@ -1,0 +1,13 @@
+spring:
+  application:
+    name: dashboard-service
+  thymeleaf:
+    cache: false
+server:
+  port: 8083
+analytics-service:
+  url:  http://ANALYTICS-SERVICE
+eureka:
+  client:
+    register-with-eureka:  true
+    fetch-registry: true

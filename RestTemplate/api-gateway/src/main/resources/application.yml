@@ -1,0 +1,28 @@
+spring:
+  application:
+    name: api-gateway
+  datasource:
+      driver-class-name: com.mysql.cj.jdbc.Driver
+      url: jdbc:mysql://localhost:3306/resttemplatedemo
+      username: root
+      password: root
+  jpa:
+      hibernate:
+         ddl-auto: update
+  cloud:
+    gateway:
+      server:
+        webmvc:
+          routes:
+          - id: user-service
+            uri: lb://user-service
+            predicates: 
+            - Path= /api/users/**
+          - id: product-service
+            uri: lb://product-service
+            predicates: 
+            - Path= /api/products/**
+   
+      
+server:
+  port: 8082

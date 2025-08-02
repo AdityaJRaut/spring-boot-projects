@@ -1,0 +1,31 @@
+spring:
+   application:
+      name: product-service
+   datasource:
+      driver-class-name: com.mysql.cj.jdbc.Driver
+      url: jdbc:mysql://localhost:3306/resttemplatedemo
+      username: root
+      password: root
+   jpa:
+      hibernate:
+         ddl-auto: update     
+
+resilience4j:
+    circuitbreaker:
+       instances :
+          productServiceBreak : 
+             registerHealthIndicator : true 
+             failureRateThreshold : 50
+             waitDurationInOpenState : 5s
+             permittedNumberOfCallsInHalfOpenState : 3
+             slidingWindowSize : 10
+             slidingWindowType : COUNT_BASED 
+
+retry :
+   instances :
+      retryModel : 
+         max-attempts : 3
+         wait-duration : 5s
+          
+server :
+   port : 8081
